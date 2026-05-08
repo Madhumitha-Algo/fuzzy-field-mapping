@@ -1,0 +1,167 @@
+{
+  "sap": {
+    "file_path": "data/input/sap/sap_dataset.csv",
+    "id_column": "SOLD TO",
+    "match_columns": [
+      "ShipTo Desc",
+      "SoldTo Desc",
+      "DivisionNode Desc"
+    ],
+    "extra_columns": []
+  },
+  "sbti": {
+    "file_path": "data/input/sbti/sbti_dataset.csv",
+    "id_column": "sbti_id",
+    "match_columns": [
+      "company_name"
+    ],
+    "extra_columns": []
+  },
+  "thresholds": {
+    "auto_accept": 0.80,
+    "review_lower": 0.75
+  },
+  "scoring_weights": {
+    "semantic": 0.35,
+    "bm25": 0.45,
+    "fuzzy": 0.30
+  },
+  "retrieval": {
+    "bm25_top_k": 10,
+    "bm25_ngram": 3,
+    "semantic_top_k": 10,
+    "final_candidates": 20
+  },
+  "embedding": {
+    "model": "gemini-embedding-001",
+    "batch_size": 100
+  },
+  "normalization": {
+    "legal_suffixes": [
+      "\\bltd\\b",
+      "\\bLIMITED\\b",
+      "\\bINC\\.?\\b",
+      "\\bCORP\\.?\\b",
+      "\\bCORPORATION\\b",
+      "\\bCO\\.?\\b",
+      "\\bCOMPANY\\b",
+      "\\bLLC\\.?\\b",
+      "\\bLLP\\.?\\b",
+      "\\bPLC\\.?\\b",
+      "\\bGMBH\\b",
+      "\\bAG\\b",
+      "\\bSA\\b",
+      "\\bSAS\\b",
+      "\\bBV\\.?\\b",
+      "\\bNV\\.?\\b",
+      "\\bPTY\\.?\\b",
+      "\\bPVT\\.?\\b",
+      "\\bPRIVATE\\b",
+      "\\bPUBLIC\\b",
+      "\\bS\\s*A\\b",
+      "\\bS\\s*P\\s*A\\b",
+      "\\bDE\\s*C\\s*V\\b",
+      "\\bAB\\b",
+      "\\bS\\s*A\\b",
+      "\\bS\\s*P\\s*A\\b",
+      "\\bDE\\s*C\\s*V\\b",
+      "\\bAB\\b",
+      "\\bS[\\s\\.]*P[\\s\\.]*A\\b",
+      "\\bS\\s*A\\s*DE\\s*C\\s*V\\b",
+      "\\bS\\s*P\\s*A\\b",
+      "\\bA\\s*S\\b",
+      "\\bS\\s*C\\s*A\\b",
+      "\\bS[\\s\\.]*A[\\s\\.]*DE[\\s\\.]*C[\\s\\.]*V\\b"
+    ]
+  },
+  "cache": {
+    "exact_index": "data/cache/exact_index.pkl",
+    "bm25_index": "data/cache/bm25_index.pkl",
+    "faiss_index": "data/cache/faiss.index",
+    "variant_embeddings": "data/cache/variant_embeddings.parquet"
+  },
+  "processed": {
+    "dropped_duplicates": "data/processed/dropped_duplicates.parquet",
+    "actual_duplicates_removed": "data/processed/actual_duplicates_removed.parquet",
+    "searchable_variants": "data/processed/searchable_variants.parquet",
+    "exact_matches": "data/processed/exact_matches.parquet"
+  },
+  "output": {
+    "final_dataset": "output/final_joined_dataset.csv",
+    "review_queue": "output/review_queue.csv"
+  },
+  "variant_generation": {
+    "blocked_acronyms": [
+      "air",
+      "sun",
+      "map",
+      "ace",
+      "aim",
+      "top",
+      "one",
+      "all"
+    ],
+    "generic_terms": [
+      "group",
+      "holding",
+      "holdings",
+      "international",
+      "global",
+      "enterprises",
+      "enterprise",
+      "solutions",
+      "solution",
+      "services",
+      "service",
+      "technologies",
+      "technology",
+      "systems",
+      "system",
+      "partners",
+      "partner",
+      "associates",
+      "associate",
+      "management",
+      "industries",
+      "industry",
+      "industrial",
+      "ventures",
+      "capital",
+      "for",
+      "of",
+      "and",
+      "the",
+      "company",
+      "companies",
+      "corporation",
+      "corp",
+      "inc",
+      "limited",
+      "ltd",
+      "logistics",
+      "foods",
+      "media",
+      "energy",
+      "brands",
+      "trading",
+      "pharmaceuticals",
+      "manufacturing",
+      "packaging",
+      "housing",
+      "transportation",
+      "agency",
+      "agent",
+      "communications",
+      "electronics",
+      "news",
+      "financial",
+      "financials",
+      "ventures",
+      "labs",
+      "lab",
+      "manufacturing",
+      "products",
+      "product"
+    ]
+  }
+}
