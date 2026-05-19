@@ -18,19 +18,20 @@
     "extra_columns": []
   },
   "thresholds": {
-    "auto_accept": 0.80,
-    "review_lower": 0.75
+    "auto_accept": 0.78,
+    "review_lower": 0.65
   },
   "scoring_weights": {
-    "semantic": 0.35,
-    "bm25": 0.45,
-    "fuzzy": 0.30
+    "semantic": 0.45,
+    "bm25": 0.30,
+    "fuzzy": 0.25
   },
   "retrieval": {
     "bm25_top_k": 10,
-    "bm25_ngram": 3,
-    "semantic_top_k": 10,
-    "final_candidates": 20
+    "bm25_ngram": 2,
+    "bm25_min_score": 1.0,
+    "semantic_top_k": 15,
+    "final_candidates": 15
   },
   "embedding": {
     "model": "gemini-embedding-001",

@@ -41,7 +41,7 @@ def classify(score: float) -> str:
         0.75
     )
 
-    if score >= auto_accept:
+    if score > auto_accept:
         return LABEL_ACCEPT
 
     elif score >= review_lower:
@@ -314,14 +314,54 @@ def run_output(
     log.info(f"Semantic unique matches ({len(semantic_df):,} rows) → {semantic_path}")
 
     # =================================================
-    # UNMATCHED (SAP Rows with no candidates found)
+    # UNMATCHED (SAP Rows with no acceptable top match)
     # =================================================
-    # SAP rows that didn't get any candidate at all in retrieval
-    matched_sap_indices = candidates_df["sap_row_idx"].unique()
-    unmatched_df = sap_df[~sap_df.index.isin(matched_sap_indices)].copy()
-    unmatched_df.to_csv(unmatched_path, index=False)
+    matched_sap_indices = ranked_df["sap_row_idx"].unique()
+    no_candidate_df = sap_df[~sap_df.index.isin(matched_sap_indices)].copy()
 
-    log.info(f"Unmatched SAP rows ({len(unmatched_df):,} rows) → {unmatched_path}")
+    no_match_joined = joined[
+        joined["match_label"] == LABEL_NO_MATCH
+    ].copy()
+
+    if not no_candidate_df.empty:
+        # For no-candidate rows, just add SAP columns, no SBTI data
+        sap_renamed = no_candidate_df.add_prefix("sap__").rename(columns={"sap___source": "_sap_source"})
+        sap_renamed = sap_renamed.reset_index().rename(columns={"index": "sap_row_idx"})
+        
+        # Add match metadata columns
+        sap_renamed["sbti_row_idx"] = None
+        sap_renamed["weighted_score"] = 0.0
+        sap_renamed["match_label"] = LABEL_NO_MATCH
+        sap_renamed["match_type"] = "UNMATCHED"
+        sap_renamed["is_exact"] = False
+        sap_renamed["semantic_score"] = 0.0
+        sap_renamed["bm25_score"] = 0.0
+        sap_renamed["fuzzy_score"] = 0.0
+        sap_renamed["ratio"] = 0.0
+        sap_renamed["partial_ratio"] = 0.0
+        sap_renamed["token_sort"] = 0.0
+        sap_renamed["token_set"] = 0.0
+        sap_renamed["jaro_winkler"] = 0.0
+        sap_renamed["fuzzy_sap_col"] = None
+        sap_renamed["fuzzy_sbti_col"] = None
+        sap_renamed["matched_column"] = None
+        sap_renamed["best_column_rank"] = None
+        
+        no_candidate_joined = sap_renamed
+        
+        unmatched_df = pd.concat(
+            [no_match_joined, no_candidate_joined],
+            ignore_index=True,
+            sort=False,
+        )
+    else:
+        unmatched_df = no_match_joined
+
+    unmatched_df.to_csv(unmatched_path, index=False)
+    log.info(
+        f"Unmatched SAP rows (no top match or no candidate): "
+        f"{len(unmatched_df):,} rows → {unmatched_path}"
+    )
 
     # =================================================
     # FINAL ACCEPTED

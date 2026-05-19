@@ -144,12 +144,12 @@ def _is_cached(h: str) -> bool:
 def _tokenize(text: str) -> list[str]:
     if not text:
         return []
-    n = cfg("retrieval.bm25_ngram", 3)
+    n = cfg("retrieval.bm25_ngram", 2)
     try:
         n = int(n)
     except (TypeError, ValueError):
-        n = 3
-    n = max(3, n)
+        n = 2
+    n = max(2, n)
     t = f"  {text.lower()}  "
     return [t[i:i+n] for i in range(len(t) - (n - 1))]
 
